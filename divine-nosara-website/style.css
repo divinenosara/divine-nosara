@@ -406,4 +406,3 @@ dialog .order[hidden]{display:none}
 
 .slides img{object-fit:contain}
 .opening .browse{font-size:clamp(12px,.82vw,16px);padding:15px 10px}
-.opening{min-height:60svh}.opening-copy{padding:10px 0 25px}
