@@ -1,8 +1,8 @@
 const secondPhotos={"Red / White": "images/red-lifestyle.jpg", "Black / White": "images/black-lifestyle.jpg", "Camo / Orange": "images/camo-lifestyle.jpg", "Pink / White": "images/pink-lifestyle.jpg", "Green / White": "images/green-lifestyle.jpg"};
 const productDialog=document.querySelector("dialog");
-const spec="OTTO CAP\u00ae 5 Panel Trucker Hat";
-for(const name of document.querySelectorAll(".product b")){const s=document.createElement("small");s.className="spec";s.textContent=spec;name.after(s);}
-const dialogSpec=document.createElement("p");dialogSpec.className="spec";dialogSpec.textContent=spec;productDialog.querySelector("h3").after(dialogSpec);
+const specLines=["OTTO CAP\u00ae 5 Panel Trucker Hat","100% OTTO CAP\u00ae"];
+for(const name of document.querySelectorAll(".product b")){name.after(...specLines.map(t=>{const s=document.createElement("small");s.className="spec";s.textContent=t;return s;}));}
+productDialog.querySelector("h3").after(...specLines.map(t=>{const p=document.createElement("p");p.className="spec";p.textContent=t;return p;}));
 for(const product of document.querySelectorAll(".product")){
  product.onclick=()=>{
   const photo=product.querySelector("img");
