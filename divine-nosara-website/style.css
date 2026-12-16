@@ -406,4 +406,3 @@ dialog .order[hidden]{display:none}
 
 .slides img{object-fit:contain}
 .opening .browse{font-size:clamp(12px,.82vw,16px);padding:15px 10px}
-.opening .logo,.opening .hero-mark,.opening .hero-mark span{color:#f6c90e!important;-webkit-text-stroke:0!important}
