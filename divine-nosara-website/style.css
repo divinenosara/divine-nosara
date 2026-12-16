@@ -1,3 +1,4 @@
+.spec{display:block;font-size:12px;font-weight:400;letter-spacing:.02em;opacity:.8;margin:2px 0 6px;color:inherit}
 @font-face{font-family:Bookman;src:url(fonts/Bookman-Demi.otf) format('opentype')}
 
 :root{--red:#c91836;--pink:#ffd3de;--ink:#40251e;--paper:#fff9ed}
