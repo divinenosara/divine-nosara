@@ -39,27 +39,24 @@ for(const product of document.querySelectorAll(".product")){
   if(sold&&ev.target.closest(".card-notify"))notifyBtn.click();
  };
 }
-const NOTIFY_URL="https://formsubmit.co/ajax/oceanrinzler@gmail.com";
 const notifyBtn=productDialog.querySelector(".notify-btn");
 const notifyForm=productDialog.querySelector(".notify");
 const notifyMsg=productDialog.querySelector(".notify-msg");
 const notifyThanks=productDialog.querySelector(".notify-thanks");
-let notifyProduct="";
+const notifyFrame=productDialog.querySelector("iframe[name=notify-frame]");
+let notifyProduct="",notifyPending=false;
+const showThanks=()=>{if(!notifyPending)return;notifyPending=false;notifyForm.reset();notifyForm.hidden=true;notifyMsg.textContent="";notifyThanks.hidden=false;};
 notifyBtn.onclick=()=>{notifyBtn.hidden=true;notifyForm.hidden=false;notifyForm.querySelector("input[name=name]").focus();};
-notifyForm.onsubmit=async e=>{
- e.preventDefault();
+notifyFrame.addEventListener("load",showThanks);
+notifyForm.addEventListener("submit",e=>{
  const data=new FormData(notifyForm);
- if(data.get("_honey"))return;
- const submit=notifyForm.querySelector("button[type=submit]");
- submit.disabled=true;notifyMsg.textContent="Sending…";
- try{
-  const res=await fetch(NOTIFY_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Notify me: "+notifyProduct,_template:"table",_captcha:"false",name:data.get("name"),email:data.get("email"),product:notifyProduct,message:data.get("name")+" ("+data.get("email")+") wants to be notified when "+notifyProduct+" is back in stock."})});
-  const out=await res.json();
-  if(!res.ok||String(out.success)!=="true")throw new Error(out.message);
-  notifyForm.reset();notifyForm.hidden=true;notifyThanks.hidden=false;
- }catch(err){notifyMsg.textContent="Couldn't send that. Try again or message us on Instagram.";}
- submit.disabled=false;
-};
+ if(data.get("_honey")){e.preventDefault();return;}
+ notifyForm.querySelector("input[name=_subject]").value="Notify me: "+notifyProduct;
+ notifyForm.querySelector("input[name=product]").value=notifyProduct;
+ notifyForm.querySelector("input[name=message]").value=data.get("name")+" ("+data.get("email")+") wants to be notified when "+notifyProduct+" is back in stock.";
+ notifyPending=true;notifyMsg.textContent="Sending…";
+ setTimeout(showThanks,4000);
+});
 productDialog.querySelector(".close").onclick=()=>productDialog.close();
 
 const aboutButton=document.querySelector("#about-button");

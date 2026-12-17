@@ -47,13 +47,19 @@
 <button type="button" class="close">Close</button><div class="sold-photo detail-photo"><div class="slides" tabindex="0" aria-label="Hat photos"></div><span class="sold-stamp" hidden>SOLD OUT</span></div>
 <button class="next" type="button" hidden>Next photo</button><h3 id="product-title"></h3><p class="price">$55.55 USD · Pickup in Nosara</p><a class="order">ORDER HERE</a><p class="sold" hidden>Sold out</p>
 <button type="button" class="notify-btn" hidden>NOTIFY ME</button>
-<form class="notify" hidden>
+<form class="notify" method="POST" action="https://formsubmit.co/oceanrinzler@gmail.com" target="notify-frame" hidden>
+<input type="hidden" name="_subject" value="Notify me">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="product" value="">
+<input type="hidden" name="message" value="">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <label>Name<input type="text" name="name" required autocomplete="name"></label>
 <label>Email<input type="email" name="email" required autocomplete="email" placeholder="name@email.com"></label>
 <button type="submit">NOTIFY ME</button>
 <p class="notify-msg" role="status"></p>
 </form>
+<iframe name="notify-frame" title="notify" hidden style="display:none"></iframe>
 <p class="notify-thanks" role="status" hidden>Gracias por existir.<br>Te mandamos un email cuando llegue tu producto.<br>Pura Vida &#9697;&#776;</p></dialog>
 <script src="shop.js"></script>
 </body></html>
