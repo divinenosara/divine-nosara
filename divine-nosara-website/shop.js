@@ -1,12 +1,13 @@
 const secondPhotos={"Red / White": "images/red-lifestyle.jpg", "Black / White": "images/black-lifestyle.jpg", "Camo / Orange": "images/camo-lifestyle.jpg", "Pink / White": "images/pink-lifestyle.jpg", "Green / White": "images/green-lifestyle.jpg"};
 const productDialog=document.querySelector("dialog");
+for(const product of document.querySelectorAll('.product[data-sold="True"]')){const n=document.createElement("span");n.className="card-notify";n.textContent="NOTIFY ME";product.append(n);}
 const specLines=["OTTO CAP\u00ae 5 Panel Trucker Hat","100% OTTO CAP\u00ae"];
 const linesFor=product=>product.dataset.spec?[product.dataset.spec]:specLines;
 for(const product of document.querySelectorAll(".product")){product.querySelector("b").after(...linesFor(product).map(t=>{const s=document.createElement("small");s.className="spec";s.textContent=t;return s;}));}
 const dialogSpecs=document.createElement("div");
 productDialog.querySelector("h3").after(dialogSpecs);
 for(const product of document.querySelectorAll(".product")){
- product.onclick=()=>{
+ product.onclick=ev=>{
   const photo=product.querySelector("img");
   const slides=productDialog.querySelector(".slides");
   slides.replaceChildren(photo.cloneNode());
@@ -35,6 +36,7 @@ for(const product of document.querySelectorAll(".product")){
   if(product.dataset.sold==="True"&&product.dataset.colour&&!product.dataset.title)notifyProduct="Divine Intervention ("+product.dataset.colour+")";
   notifyBtn.hidden=!sold;notifyForm.hidden=true;notifyThanks.hidden=true;notifyMsg.textContent="";notifyForm.reset();
   productDialog.showModal();slides.scrollLeft=0;
+  if(sold&&ev.target.closest(".card-notify"))notifyBtn.click();
  };
 }
 const NOTIFY_URL="https://formsubmit.co/ajax/oceanrinzler@gmail.com";
