@@ -1,8 +1,10 @@
 const secondPhotos={"Red / White": "images/red-lifestyle.jpg", "Black / White": "images/black-lifestyle.jpg", "Camo / Orange": "images/camo-lifestyle.jpg", "Pink / White": "images/pink-lifestyle.jpg", "Green / White": "images/green-lifestyle.jpg"};
 const productDialog=document.querySelector("dialog");
 const specLines=["OTTO CAP\u00ae 5 Panel Trucker Hat","100% OTTO CAP\u00ae"];
-for(const name of document.querySelectorAll(".product b")){name.after(...specLines.map(t=>{const s=document.createElement("small");s.className="spec";s.textContent=t;return s;}));}
-productDialog.querySelector("h3").after(...specLines.map(t=>{const p=document.createElement("p");p.className="spec";p.textContent=t;return p;}));
+const linesFor=product=>product.dataset.spec?[product.dataset.spec]:specLines;
+for(const product of document.querySelectorAll(".product")){product.querySelector("b").after(...linesFor(product).map(t=>{const s=document.createElement("small");s.className="spec";s.textContent=t;return s;}));}
+const dialogSpecs=document.createElement("div");
+productDialog.querySelector("h3").after(dialogSpecs);
 for(const product of document.querySelectorAll(".product")){
  product.onclick=()=>{
   const photo=product.querySelector("img");
@@ -21,6 +23,8 @@ for(const product of document.querySelectorAll(".product")){
   next.onclick=()=>slides.scrollTo({left:slides.scrollLeft>slides.clientWidth/2?0:slides.clientWidth,behavior:"smooth"});
   slides.onscroll=()=>next.textContent=slides.scrollLeft>slides.clientWidth/2?"First photo":"Next photo";
   productDialog.querySelector("h3").textContent=product.dataset.title||"Divine Intervention";
+  dialogSpecs.replaceChildren(...linesFor(product).map(t=>{const p=document.createElement("p");p.className="spec";p.textContent=t;return p;}));
+  productDialog.querySelector(".price").textContent=product.dataset.price?product.dataset.price+" · Pickup in Nosara":"$55.55 USD · Pickup in Nosara";
   const sold=product.dataset.sold==="True";
   const order=productDialog.querySelector(".order");
   order.hidden=sold;
