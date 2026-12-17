@@ -30,30 +30,31 @@ for(const product of document.querySelectorAll(".product")){
   order.hidden=sold;
   productDialog.querySelector(".sold-stamp").hidden=!sold;
   order.href="https://ig.me/m/divine.nosara";
-  productDialog.querySelector(".sold").hidden=!sold;
+  productDialog.querySelector(".sold").hidden=true;
   notifyProduct=product.dataset.title||"Divine Intervention";
   if(product.dataset.sold==="True"&&product.dataset.colour&&!product.dataset.title)notifyProduct="Divine Intervention ("+product.dataset.colour+")";
-  notifyBtn.hidden=!sold;notifyForm.hidden=true;notifyMsg.textContent="";notifyForm.reset();
+  notifyBtn.hidden=!sold;notifyForm.hidden=true;notifyThanks.hidden=true;notifyMsg.textContent="";notifyForm.reset();
   productDialog.showModal();slides.scrollLeft=0;
  };
 }
-const NOTIFY_KEY="PASTE_WEB3FORMS_ACCESS_KEY";
+const NOTIFY_URL="https://formsubmit.co/ajax/oceanrinzler@gmail.com";
 const notifyBtn=productDialog.querySelector(".notify-btn");
 const notifyForm=productDialog.querySelector(".notify");
 const notifyMsg=productDialog.querySelector(".notify-msg");
+const notifyThanks=productDialog.querySelector(".notify-thanks");
 let notifyProduct="";
 notifyBtn.onclick=()=>{notifyBtn.hidden=true;notifyForm.hidden=false;notifyForm.querySelector("input[name=name]").focus();};
 notifyForm.onsubmit=async e=>{
  e.preventDefault();
  const data=new FormData(notifyForm);
- if(data.get("botcheck"))return;
+ if(data.get("_honey"))return;
  const submit=notifyForm.querySelector("button[type=submit]");
  submit.disabled=true;notifyMsg.textContent="Sending…";
  try{
-  const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:NOTIFY_KEY,subject:"Notify me: "+notifyProduct,from_name:"Divine Nosara website",name:data.get("name"),email:data.get("email"),product:notifyProduct,message:data.get("name")+" ("+data.get("email")+") wants to be notified when "+notifyProduct+" is back in stock."})});
+  const res=await fetch(NOTIFY_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Notify me: "+notifyProduct,_template:"table",_captcha:"false",name:data.get("name"),email:data.get("email"),product:notifyProduct,message:data.get("name")+" ("+data.get("email")+") wants to be notified when "+notifyProduct+" is back in stock."})});
   const out=await res.json();
-  if(!out.success)throw new Error(out.message);
-  notifyForm.reset();notifyMsg.textContent="You're on the list. We'll email you when it's back.";
+  if(!res.ok||String(out.success)!=="true")throw new Error(out.message);
+  notifyForm.reset();notifyForm.hidden=true;notifyThanks.hidden=false;
  }catch(err){notifyMsg.textContent="Couldn't send that. Try again or message us on Instagram.";}
  submit.disabled=false;
 };
