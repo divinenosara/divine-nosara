@@ -31,9 +31,32 @@ for(const product of document.querySelectorAll(".product")){
   productDialog.querySelector(".sold-stamp").hidden=!sold;
   order.href="https://ig.me/m/divine.nosara";
   productDialog.querySelector(".sold").hidden=!sold;
+  notifyProduct=product.dataset.title||"Divine Intervention";
+  if(product.dataset.sold==="True"&&product.dataset.colour&&!product.dataset.title)notifyProduct="Divine Intervention ("+product.dataset.colour+")";
+  notifyBtn.hidden=!sold;notifyForm.hidden=true;notifyMsg.textContent="";notifyForm.reset();
   productDialog.showModal();slides.scrollLeft=0;
  };
 }
+const NOTIFY_KEY="PASTE_WEB3FORMS_ACCESS_KEY";
+const notifyBtn=productDialog.querySelector(".notify-btn");
+const notifyForm=productDialog.querySelector(".notify");
+const notifyMsg=productDialog.querySelector(".notify-msg");
+let notifyProduct="";
+notifyBtn.onclick=()=>{notifyBtn.hidden=true;notifyForm.hidden=false;notifyForm.querySelector("input[name=name]").focus();};
+notifyForm.onsubmit=async e=>{
+ e.preventDefault();
+ const data=new FormData(notifyForm);
+ if(data.get("botcheck"))return;
+ const submit=notifyForm.querySelector("button[type=submit]");
+ submit.disabled=true;notifyMsg.textContent="Sending…";
+ try{
+  const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:NOTIFY_KEY,subject:"Notify me: "+notifyProduct,from_name:"Divine Nosara website",name:data.get("name"),email:data.get("email"),product:notifyProduct,message:data.get("name")+" ("+data.get("email")+") wants to be notified when "+notifyProduct+" is back in stock."})});
+  const out=await res.json();
+  if(!out.success)throw new Error(out.message);
+  notifyForm.reset();notifyMsg.textContent="You're on the list. We'll email you when it's back.";
+ }catch(err){notifyMsg.textContent="Couldn't send that. Try again or message us on Instagram.";}
+ submit.disabled=false;
+};
 productDialog.querySelector(".close").onclick=()=>productDialog.close();
 
 const aboutButton=document.querySelector("#about-button");

@@ -41,6 +41,14 @@
 <button id="about-button" type="button" aria-expanded="false" aria-controls="about-copy">About</button><a href="https://www.instagram.com/divine.nosara/">Instagram</a></nav><p id="about-copy" hidden>sent from guiones, with a little divine intervention.</p></footer>
 <dialog aria-labelledby="product-title">
 <button type="button" class="close">Close</button><div class="sold-photo detail-photo"><div class="slides" tabindex="0" aria-label="Hat photos"></div><span class="sold-stamp" hidden>SOLD OUT</span></div>
-<button class="next" type="button" hidden>Next photo</button><h3 id="product-title"></h3><p class="price">$55.55 USD · Pickup in Nosara</p><a class="order">ORDER HERE</a><p class="sold" hidden>Sold out</p></dialog>
+<button class="next" type="button" hidden>Next photo</button><h3 id="product-title"></h3><p class="price">$55.55 USD · Pickup in Nosara</p><a class="order">ORDER HERE</a><p class="sold" hidden>Sold out</p>
+<button type="button" class="notify-btn" hidden>NOTIFY ME</button>
+<form class="notify" hidden>
+<input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<label>Name<input type="text" name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email" placeholder="name@email.com"></label>
+<button type="submit">NOTIFY ME</button>
+<p class="notify-msg" role="status"></p>
+</form></dialog>
 <script src="shop.js"></script>
 </body></html>

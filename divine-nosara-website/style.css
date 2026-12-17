@@ -408,3 +408,12 @@ dialog .order[hidden]{display:none}
 
 .slides img{object-fit:contain}
 .opening .browse{font-size:clamp(12px,.82vw,16px);padding:15px 10px}
+
+dialog .notify-btn{display:block;width:100%;background:var(--red);color:var(--paper);border-color:var(--red);padding:12px 10px;letter-spacing:.12em;font-weight:bold;margin:8px 0 0}
+dialog .notify-btn[hidden],dialog .notify[hidden]{display:none}
+dialog .notify{margin-top:10px}
+dialog .notify label{display:block;font-size:13px;margin:0 0 8px}
+dialog .notify input[type=text],dialog .notify input[type=email]{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid var(--red);border-radius:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
+dialog .notify .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+dialog .notify button[type=submit]{width:100%;background:var(--red);color:var(--paper);padding:12px 10px;letter-spacing:.12em;font-weight:bold;margin:4px 0 0}
+dialog .notify-msg{font-size:13px;margin:8px 0 0;min-height:1em}
