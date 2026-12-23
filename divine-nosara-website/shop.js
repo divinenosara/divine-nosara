@@ -25,7 +25,7 @@ for(const product of document.querySelectorAll(".product")){
   slides.onscroll=()=>next.textContent=slides.scrollLeft>slides.clientWidth/2?"First photo":"Next photo";
   productDialog.querySelector("h3").textContent=product.dataset.title||"Divine Intervention";
   dialogSpecs.replaceChildren(...linesFor(product).map(t=>{const p=document.createElement("p");p.className="spec";p.textContent=t;return p;}));
-  productDialog.querySelector(".price").textContent=product.dataset.price?product.dataset.price+" · "+(product.dataset.restock||"Pickup in Nosara"):"$55.55 USD · Pickup in Nosara";
+  productDialog.querySelector(".price").textContent=product.dataset.price?product.dataset.price+" · "+(product.dataset.restock||"Pickup in Nosara"):"$44.44 USD · Pickup in Nosara";
   const sold=product.dataset.sold==="True";
   const order=productDialog.querySelector(".order");
   order.hidden=sold;
