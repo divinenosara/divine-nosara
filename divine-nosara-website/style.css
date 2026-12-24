@@ -392,7 +392,8 @@ footer#about .footer-links{display:flex;flex-wrap:wrap;gap:18px}
 
 .sold-photo{position:relative;display:block;width:100%}
 
-.sold-stamp{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);background:#d32b2b;color:#fff9ed;padding:.36em .59em;border:0;outline:0;white-space:nowrap;font:900 clamp(13px,2vw,30px)/1 Arial,sans-serif;letter-spacing:.06em;pointer-events:none}
+.sold-stamp{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);background:#d32b2b;color:#fff9ed;padding:.36em .59em;border:0;outline:0;white-space:nowrap;font:900 clamp(11px,1.25vw,18px)/1 Arial,sans-serif;letter-spacing:.06em;pointer-events:none}
+.product[data-colour]:not([data-title="Beach Head Chair"]) .sold-stamp{top:72%}
 
 .sold-stamp[hidden]{display:none}
 
