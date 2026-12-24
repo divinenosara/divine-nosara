@@ -32,7 +32,7 @@ for(const product of document.querySelectorAll(".product")){
   productDialog.querySelector(".sold-stamp").hidden=!sold;
   order.href="https://ig.me/m/divine.nosara";
   productDialog.querySelector(".sold").hidden=true;
-  notifyProduct=product.dataset.title||"Divine Intervention";
+  notifyProduct=product.dataset.title?product.dataset.title+(product.dataset.colour.startsWith("Calidad")?" ("+product.dataset.colour+")":""):"Divine Intervention";
   if(product.dataset.sold==="True"&&product.dataset.colour&&!product.dataset.title)notifyProduct="Divine Intervention ("+product.dataset.colour+")";
   notifyBtn.hidden=!sold;notifyForm.hidden=true;notifyThanks.hidden=true;notifyMsg.textContent="";notifyForm.reset();
   productDialog.showModal();slides.scrollLeft=0;
